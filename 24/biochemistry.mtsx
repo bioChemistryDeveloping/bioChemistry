@@ -1,0 +1,58 @@
+{
+  name: ["biochemistry", ".bio", ".bc"]
+  hide: false
+
+  colors: [
+    "bcComment", #7F7F7F, #7F7F7F
+    "bcDirective", #FF4040, #FF4040
+    "bcBracket", #C8C8C8, #C8C8C8
+    "bcType", #FFFF3F, #FFFF3F
+    "bcFlow", #FF3FFF, #FF3FFF
+    "bcCommand", #3F7FFF, #3F7FFF
+    "bcConst", #3FFFC8, #3FFFC8
+    "bcOperator", #3FFF3F, #3FFF3F
+    "bcNumber", #C8FFFF, #C8FFFF
+  ]
+
+  comment: {startsWith: "[", endsWith: "]"}
+
+  contains: [
+    {
+      start: {match: /\[/, 0: "bcComment"}
+      end: {match: /\]/, 0: "bcComment"}
+      style: "bcComment"
+    }
+    {
+      match: /@.*/
+      0: "bcDirective"
+    }
+    {
+      match: /[{};]/
+      0: "bcBracket"
+    }
+    {
+      match: /\b(?:byte|int|float)\b/
+      0: "bcType"
+    }
+    {
+      match: /\b(?:if|load|return)\b/
+      0: "bcFlow"
+    }
+    {
+      match: /\b(?:organelle|diffusion|detect|split|apoptosis|break|transfer|red|green|blue)\b/
+      0: "bcCommand"
+    }
+    {
+      match: /\b(?:MASS|LINKS|PI)\b/
+      0: "bcConst"
+    }
+    {
+      match: /\bheirdom\b|==|!=|<=|>=|<|>|-|\/|\+|\*/
+      0: "bcOperator"
+    }
+    {
+      match: /\b\d+(?:\.\d+)?\b/
+      0: "bcNumber"
+    }
+  ]
+}
